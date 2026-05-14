@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  /* Base */
+  --background: #1E1C27;
+  --foreground: #ededed;
+
+  /* Card */
+  --card: #1E1C27;
+  --card-foreground: #ededed;
+
+  /* Popover */
+  --popover: #1E1C27;
+  --popover-foreground: #ededed;
+
+  /* Primary */
+  --primary: #58D8F5; 
+  --primary-foreground: #000000;
+
+  /* Secondary */
+  --secondary: #272533;
+  --secondary-foreground: #ededed;
+
+  /* Muted */
+  --muted: #3E3B4B;
+  --muted-foreground: #a1a1aa;
+
+  /* Accent */
+  --accent: #58D8F5;
+  --accent-foreground: #000000;
+
+  /* Destructive */
+  --destructive: #ef4444;
+  --destructive-foreground: #ededed;
+
+  /* Border/Input/Ring */
+  --border: #3E3B4B;
+  --input: #3E3B4B;
+  --ring: #58D8F5;
+
+  /* Radius */
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+}
