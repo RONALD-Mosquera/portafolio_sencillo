@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portafolio Profesional — Ronald David Mosquera Colina
 
-## Getting Started
+Portafolio personal ([www.ronaldmosquera.com](https://www.ronaldmosquera.com)) construido con **Next.js 16 (App Router, exportación estática)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion** y **React Three Fiber / Three.js**.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Características Principales
+
+- **Única Fuente de Verdad ([`lib/content.ts`](./lib/content.ts)):** Toda la información biográfica, proyectos destacados (**Simbionte** y **SOFIA IA**), stack en 5 bloques, timeline de experiencia, formación e idiomas y datos de contacto reside centralizada y sincronizada con el CV descargable en [`public/Ronald_Mosquera_CV_Corporativo.pdf`](./public/Ronald_Mosquera_CV_Corporativo.pdf).
+- **Visor 3D Interactivo de SOFIA IA ([`components/Sofia3DDiagram.tsx`](./components/Sofia3DDiagram.tsx), [`components/sofia-3d/`](./components/sofia-3d)):**
+  - Topología dual automática según la proporción real del canvas (`portrait` vertical en móvil / `landscape` en escritorio) con encuadre dinámico de cámara (`fitDistance`).
+  - Separación *Canvas / Paneles* en `< 1024px` (simulador de carga/riesgo e inspector de nodos con pestañas y objetivos táctiles de `44px`).
+  - Prevención de trampa de scroll en pantallas táctiles (modo cooperativo 1 dedo para scroll / 2 dedos para 3D, con desbloqueo opcional) y pausa automática del bucle WebGL con `IntersectionObserver`.
+- **SEO y Metadatos:** `Open Graph`, `Twitter Cards`, URL canónica y datos estructurados `JSON-LD` (`schema.org/Person`) en [`app/layout.tsx`](./app/layout.tsx).
+
+---
+
+## Estructura del Repositorio
+
+```text
+├── app/
+│   ├── layout.tsx          # Metadatos SEO, fuentes Geist y JSON-LD
+│   ├── page.tsx            # Composición principal de secciones
+│   └── globals.css         # Tokens de tema Tailwind v4 y estilos accesibles
+├── components/
+│   ├── Navbar.tsx          # Navegación fija responsive
+│   ├── Hero.tsx            # Presentación, disponibilidad y descarga de CV
+│   ├── About.tsx           # Propuesta de valor híbrida (Redes/Linux + Python/IA)
+│   ├── Projects.tsx        # Casos de estudio (Simbionte, SOFIA IA) y archivo
+│   ├── ArchitectureSection.tsx # Sección del visor 3D + modal pantalla completa
+│   ├── Sofia3DDiagram.tsx  # Contenedor adaptativo 3D y control de gestos
+│   ├── sofia-3d/           # Escena R3F, nodos, flujo de datos, layout y HUD
+│   ├── BackendModal.tsx    # Diagramas 2D técnicos y visor 3D integrado
+│   ├── Skills.tsx          # Stack tecnológico en 5 bloques
+│   ├── Experience.tsx      # Timeline cronológico
+│   ├── Education.tsx       # Formación destacada (Máster 9,5/10) e idiomas
+│   ├── Contact.tsx         # Contacto, redes y disponibilidad inmediata
+│   └── AIChatWidget.tsx    # Asistente interactivo de contacto
+├── lib/
+│   ├── content.ts          # Fuente única de verdad del contenido
+│   ├── useMediaQuery.ts    # Hooks SSR-safe (puntero táctil, motion, breakpoints)
+│   └── useSofiaStore.ts    # Estado Zustand del simulador 3D
+└── public/                 # Assets estáticos y CV en PDF
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Desarrollo y Build Estático
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm ci
+npm run dev       # Servidor de desarrollo en http://localhost:3000
+npm run lint      # ESLint
+npx tsc --noEmit  # Verificación de tipos TypeScript
+npm run build     # Exportación estática en ./out
+```
