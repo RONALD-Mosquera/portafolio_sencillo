@@ -1,129 +1,100 @@
 'use client';
 
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ExternalLink, Rocket } from 'lucide-react';
-import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ExternalLink, Rocket, Layers, Eye, Archive, Cpu } from 'lucide-react';
+import { useState } from 'react';
 import BackendModal from './BackendModal';
-import { Eye, Layers } from 'lucide-react';
+import { projects } from '@/lib/content';
 
+type Featured = (typeof projects.featured)[number];
 
-const proyectos = [
-  {
-    titulo: "Simbionte",
-    url: "https://simbionte.net",
-    descripcion: "Ecosistema digital avanzado con integración de inteligencia artificial y diseño vanguardista.",
-    imagen: "/projects/simbionte.png",
-    color: "from-blue-600 to-cyan-400"
-  },
-  {
-    titulo: "Celeste Global Ventures",
-    url: "https://celesteglobalventures.com",
-    descripcion: "Plataforma de servicios premium para E-commerce y SaaS con enfoque en escalabilidad global.",
-    imagen: "/projects/celeste.png",
-    color: "from-purple-600 to-indigo-400"
-  },
-  {
-    titulo: "BioCoach 360",
-    url: "https://biocoach360.netlify.app",
-    descripcion: "Motor metabólico y panel de control de salud inteligente para un seguimiento biológico preciso.",
-    imagen: "/projects/biocoach.png",
-    color: "from-emerald-600 to-teal-400"
-  }
-];
-
-const ProjectCard = ({ project, index }: { project: typeof proyectos[0], index: number }) => {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const mouseXSpring = useSpring(x);
-  const mouseYSpring = useSpring(y);
-
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["10deg", "-10deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-10deg", "10deg"]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
-
-    x.set(xPct);
-    y.set(yPct);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
+const FeaturedCard = ({ project, index }: { project: Featured; index: number }) => {
+  const external = project.url.startsWith('http');
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
+    <motion.article
+      initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.8, delay: index * 0.2, ease: [0.23, 1, 0.32, 1] }}
-      style={{ perspective: 1000 }}
+      transition={{ duration: 0.7, delay: index * 0.15 }}
+      className="group relative flex flex-col bg-white/5 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-xl hover:border-[var(--accent)]/40 transition-colors"
     >
-      <motion.div
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: "preserve-3d",
-        }}
-        className="relative group bg-white/5 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-xl"
-      >
-        <div className="relative aspect-video overflow-hidden">
-          <motion.img
-            src={project.imagen}
-            alt={project.titulo}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-            style={{ transform: "translateZ(50px)" }}
+      <div className="relative aspect-video overflow-hidden bg-black/40">
+        {project.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={project.image}
+            alt={`Captura de ${project.title}`}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <div className={`absolute inset-0 bg-gradient-to-t ${project.color} opacity-20 group-hover:opacity-40 transition-opacity duration-500`} />
-          
-          <div className="absolute top-4 right-4" style={{ transform: "translateZ(80px)" }}>
-            <a
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-3 bg-black/50 backdrop-blur-md rounded-full text-white hover:bg-[var(--accent)] hover:text-black transition-all duration-300 border border-white/20"
-            >
-              <ExternalLink className="w-5 h-5" />
-            </a>
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <Cpu className="w-20 h-20 text-white/30" />
           </div>
-        </div>
+        )}
+        <div className={`absolute inset-0 bg-gradient-to-t ${project.gradient} opacity-25`} />
+        <a
+          href={project.url}
+          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          aria-label={external ? `Abrir ${project.title}` : `Ver arquitectura de ${project.title}`}
+          className="absolute top-4 right-4 p-3 bg-black/50 backdrop-blur-md rounded-full text-white hover:bg-[var(--accent)] hover:text-black transition-all border border-white/20"
+        >
+          <ExternalLink className="w-5 h-5" />
+        </a>
+      </div>
 
-        <div className="p-8" style={{ transform: "translateZ(60px)" }}>
-          <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-[var(--accent)] transition-colors">
-            {project.titulo}
-          </h3>
-          <p className="text-gray-400 leading-relaxed mb-6">
-            {project.descripcion}
+      <div className="p-6 md:p-8 flex flex-col gap-5 flex-1">
+        <header>
+          <p className="text-xs font-mono uppercase tracking-widest text-[var(--accent)] mb-1">
+            {project.kind}
           </p>
-          <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-gray-500 uppercase">
-            <span className="w-8 h-[1px] bg-gray-700" />
-            PROYECTO SELECCIONADO
-          </div>
-        </div>
+          <h3 className="text-3xl font-bold text-white">{project.title}</h3>
+        </header>
 
-        {/* Shine effect */}
-        <div className="absolute inset-0 pointer-events-none group-hover:bg-gradient-to-br from-white/10 via-transparent to-transparent transition-opacity duration-500 opacity-0 group-hover:opacity-100" />
-      </motion.div>
-    </motion.div>
+        <ul className="flex flex-wrap gap-3">
+          {project.metrics.map((m) => (
+            <li
+              key={m.label}
+              className="px-4 py-2 rounded-xl bg-black/30 border border-white/10 text-center"
+            >
+              <span className="block text-xl font-black text-[var(--accent)]">{m.value}</span>
+              <span className="block text-[11px] text-gray-400">{m.label}</span>
+            </li>
+          ))}
+        </ul>
+
+        <dl className="space-y-3">
+          {project.highlights.map((h) => (
+            <div key={h.title}>
+              <dt className="text-sm font-semibold text-white">{h.title}</dt>
+              <dd className="text-sm text-gray-400 leading-relaxed">{h.text}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <ul className="flex flex-wrap gap-2 mt-auto pt-2">
+          {project.stack.map((tech) => (
+            <li
+              key={tech}
+              className="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-gray-300"
+            >
+              {tech}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </motion.article>
   );
 };
 
 export default function Projects() {
   const [isBackendModalOpen, setIsBackendModalOpen] = useState(false);
+
   return (
-    <section id="proyectos" className="py-32 px-4 md:px-8 max-w-7xl mx-auto relative overflow-hidden">
-      {/* Background decoration */}
+    <section
+      id="proyectos"
+      className="scroll-mt-20 py-24 px-4 md:px-8 max-w-7xl mx-auto relative overflow-hidden"
+    >
       <div className="absolute top-0 right-0 -z-10 w-96 h-96 bg-[var(--accent)] opacity-[0.03] blur-[120px] rounded-full" />
       <div className="absolute bottom-0 left-0 -z-10 w-96 h-96 bg-purple-500 opacity-[0.03] blur-[120px] rounded-full" />
 
@@ -131,68 +102,65 @@ export default function Projects() {
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        className="text-center mb-20"
+        className="mb-14"
       >
-        <motion.div
-          initial={{ scale: 0 }}
-          whileInView={{ scale: 1 }}
-          transition={{ type: "spring", damping: 12 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-[var(--accent)] text-sm font-medium mb-6"
-        >
-          <Rocket className="w-4 h-4" /> Portafolio de Éxito
-        </motion.div>
-        <h2 className="text-5xl md:text-7xl font-black text-white mb-6 tracking-tighter">
-          Mis <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--accent)] to-cyan-300">Proyectos</span>
+        <h2 className="text-3xl font-bold mb-4 flex items-center gap-2 text-[var(--accent)]">
+          <Rocket className="w-8 h-8" /> Proyectos destacados
         </h2>
-        <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-          Una selección de plataformas digitales desarrolladas con las últimas tecnologías y un enfoque obsesivo en la experiencia del usuario.
+        <p className="text-gray-400 text-lg max-w-3xl">
+          Dos sistemas que desarrollo y opero en producción: Simbionte (agentes de IA, OCR y RAG para restaurantes) y SOFIA IA (backend en Python sobre Linux, Docker y Zero-Trust).
         </p>
       </motion.div>
 
-      <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
-        {proyectos.map((project, index) => (
-          <ProjectCard key={index} project={project} index={index} />
+      <div className="grid lg:grid-cols-2 gap-8">
+        {projects.featured.map((project, index) => (
+          <FeaturedCard key={project.id} project={project} index={index} />
         ))}
-
-        {/* Trigger para Arquitecturas Backend */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="relative group bg-gradient-to-br from-[#1E1C27] to-[#16141d] border border-[var(--accent)]/30 rounded-3xl overflow-hidden backdrop-blur-xl cursor-pointer"
-          onClick={() => setIsBackendModalOpen(true)}
-        >
-          <div className="relative aspect-video flex items-center justify-center bg-black/40 overflow-hidden">
-            <div className="absolute inset-0 opacity-20 group-hover:opacity-40 transition-opacity duration-700 bg-[radial-gradient(circle_at_center,_var(--accent)_0%,_transparent_70%)]" />
-            <Layers className="w-16 h-16 text-[var(--accent)] opacity-50 group-hover:scale-110 group-hover:opacity-100 transition-all duration-500" />
-            
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <div className="px-6 py-3 bg-[var(--accent)] text-black rounded-full font-bold flex items-center gap-2 shadow-2xl">
-                    <Eye className="w-5 h-5" /> Ver Arquitecturas
-                </div>
-            </div>
-          </div>
-
-          <div className="p-8">
-            <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-[var(--accent)] transition-colors">
-              Backend Architectures
-            </h3>
-            <p className="text-gray-400 leading-relaxed mb-6">
-              Diagramas técnicos de alta fidelidad que detallan la infraestructura de sistemas IA y ecosistemas modulares.
-            </p>
-            <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-[var(--accent)] uppercase">
-              <span className="w-8 h-[1px] bg-[var(--accent)]" />
-              DOCUMENTACIÓN TÉCNICA
-            </div>
-          </div>
-        </motion.div>
       </div>
 
-      <BackendModal 
-        isOpen={isBackendModalOpen} 
-        onClose={() => setIsBackendModalOpen(false)} 
-      />
+      {/* Acceso a diagramas y visor 3D */}
+      <motion.button
+        type="button"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        onClick={() => setIsBackendModalOpen(true)}
+        className="mt-8 w-full text-left group flex flex-col md:flex-row md:items-center gap-4 md:gap-6 p-6 bg-gradient-to-br from-[#1E1C27] to-[#16141d] border border-[var(--accent)]/30 rounded-3xl hover:border-[var(--accent)] transition-colors cursor-pointer"
+      >
+        <Layers className="w-10 h-10 text-[var(--accent)] shrink-0" />
+        <div className="flex-1">
+          <h3 className="text-xl font-bold text-white group-hover:text-[var(--accent)] transition-colors">
+            Diagramas de arquitectura
+          </h3>
+          <p className="text-gray-400 text-sm">
+            Diagramas técnicos de Simbionte y del motor VAM, y visor 3D interactivo de SOFIA IA.
+          </p>
+        </div>
+        <span className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--accent)] text-black rounded-full font-bold text-sm">
+          <Eye className="w-4 h-4" /> Ver arquitecturas
+        </span>
+      </motion.button>
+
+      {/* Archivo: proyectos web anteriores */}
+      <div className="mt-16">
+        <h3 className="text-lg font-semibold text-gray-300 mb-4 flex items-center gap-2">
+          <Archive className="w-5 h-5" /> Proyectos web anteriores
+        </h3>
+        <div className="grid md:grid-cols-2 gap-4">
+          {projects.archive.map((p) => (
+            <div key={p.title} className="p-5 rounded-2xl bg-white/[0.03] border border-white/5">
+              <div className="flex items-baseline justify-between gap-3 mb-1">
+                <h4 className="font-semibold text-white">{p.title}</h4>
+                <span className="text-xs text-gray-500 whitespace-nowrap">{p.period}</span>
+              </div>
+              <p className="text-sm text-gray-400">{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <BackendModal isOpen={isBackendModalOpen} onClose={() => setIsBackendModalOpen(false)} />
     </section>
   );
 }

@@ -1,8 +1,9 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Download, ZoomIn, Play, Pause, Maximize } from 'lucide-react';
+import { X, Download, ZoomIn, Play, Pause, Maximize, Cpu, Eye } from 'lucide-react';
 import React, { useEffect, useState, useRef } from 'react';
+import Sofia3DDiagram from './Sofia3DDiagram';
 
 interface BackendModalProps {
   isOpen: boolean;
@@ -13,8 +14,8 @@ interface BackendModalProps {
 const diagrams = [
   {
     id: 'vam',
-    title: 'VAM: analisis cuantitativo y monitoreo',
-    subtitle: 'Quantitative AI Trading Architecture',
+    title: 'VAM: análisis y monitoreo',
+    subtitle: 'Arquitectura del motor VAM',
     path: '/backend/Diagram_VAM.png',
     videoPath: '/Bot_vam_project.mp4', // <--- Video de logs en Railway
     downloadName: 'ronald-mosquera-vam-architecture.png',
@@ -22,11 +23,11 @@ const diagrams = [
   },
   {
     id: 'simbionte',
-    title: 'Simbionte: CFO con IA',
-    subtitle: 'Arquitectura de software avanzada',
+    title: 'Simbionte: arquitectura del SaaS',
+    subtitle: 'Multi-agente · OCR · RAG · Django',
     path: '/backend/Diagram_simbionte.png',
     downloadName: 'ronald-mosquera-simbionte-ecosystem.png',
-    description: 'Estructura modular del ecosistema Simbionte para escalabilidad empresarial.'
+    description: 'Estructura del backend de Simbionte: Django, Celery, Redis, PostgreSQL e integraciones de IA.'
   }
 ];
 
@@ -99,6 +100,7 @@ const TerminalVideo = ({ src }: { src: string }) => {
 };
 
 export default function BackendModal({ isOpen, onClose }: BackendModalProps) {
+  const [activeTab, setActiveTab] = useState<'3d' | '2d'>('3d');
   const [zoomedImage, setZoomedImage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -109,7 +111,13 @@ export default function BackendModal({ isOpen, onClose }: BackendModalProps) {
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') zoomedImage ? setZoomedImage(null) : onClose();
+      if (e.key === 'Escape') {
+        if (zoomedImage) {
+          setZoomedImage(null);
+        } else {
+          onClose();
+        }
+      }
     };
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
@@ -131,32 +139,76 @@ export default function BackendModal({ isOpen, onClose }: BackendModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-black/95 backdrop-blur-2xl"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-2 md:p-6 bg-black/95 backdrop-blur-2xl"
           onClick={onClose}
         >
-          <button onClick={onClose} className="absolute top-6 right-6 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all z-[110]">
-            <X className="w-6 h-6" />
+          <button
+            type="button"
+            aria-label="Cerrar modal de arquitecturas"
+            onClick={onClose}
+            className="absolute top-3 right-3 sm:top-6 sm:right-6 w-11 h-11 flex items-center justify-center bg-white/10 hover:bg-white/20 rounded-full text-white transition-all z-[110] cursor-pointer"
+          >
+            <X className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
 
           <motion.div
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            className="w-full max-w-7xl max-h-[90vh] overflow-y-auto bg-[#13111A] rounded-3xl border border-white/10 shadow-2xl custom-scrollbar"
+            className="w-full max-w-7xl max-h-[94dvh] overflow-y-auto bg-[#13111A] rounded-2xl sm:rounded-3xl border border-white/10 shadow-2xl custom-scrollbar"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-8 md:p-12">
-              <div className="mb-12 text-center md:text-left">
-                <div className="inline-block px-3 py-1 bg-[var(--accent)]/10 border border-[var(--accent)]/20 rounded-full text-[var(--accent)] text-xs font-mono mb-4">
-                  TECHNICAL_ARCHITECTURE_v2.0
+            <div className="p-4 sm:p-6 md:p-10">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-6 sm:mb-8 pr-10 lg:pr-12">
+                <div>
+                  <div className="inline-block px-3 py-1 bg-[var(--accent)]/10 border border-[var(--accent)]/20 rounded-full text-[var(--accent)] text-xs font-mono mb-3">
+                    TECHNICAL_ARCHITECTURE_v2.5
+                  </div>
+                  <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white tracking-tight">
+                    Backend <span className="text-[var(--accent)]">Architectures</span>
+                  </h2>
+                  <p className="text-gray-400 text-sm md:text-base max-w-2xl mt-1">
+                    Visor 3D de SOFIA IA y diagramas técnicos de Simbionte y VAM.
+                  </p>
                 </div>
-                <h2 className="text-3xl md:text-6xl font-black text-white mb-4 tracking-tight">
-                  Backend <span className="text-[var(--accent)]">Architectures</span>
-                </h2>
-                <p className="text-gray-400 text-lg max-w-2xl">Visualización avanzada de implementaciones críticas y flujos de datos en tiempo real.</p>
+
+                {/* Tab selector */}
+                <div className="grid grid-cols-2 sm:flex items-center p-1 bg-black/60 border border-white/10 rounded-2xl gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('3d')}
+                    className={`flex items-center justify-center gap-2 min-h-11 px-3 sm:px-5 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
+                      activeTab === '3d'
+                        ? 'bg-[var(--accent)] text-black shadow-lg shadow-[var(--accent)]/20'
+                        : 'text-gray-400 hover:text-white'
+                    }`}
+                  >
+                    <Cpu className="w-4 h-4 shrink-0" /> <span>3D SOFIA IA</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('2d')}
+                    className={`flex items-center justify-center gap-2 min-h-11 px-3 sm:px-5 py-2 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer ${
+                      activeTab === '2d'
+                        ? 'bg-white text-black shadow-lg'
+                        : 'text-gray-400 hover:text-white'
+                    }`}
+                  >
+                    <Eye className="w-4 h-4 shrink-0" /> <span>Planos 2D</span>
+                  </button>
+                </div>
               </div>
 
-              <div className="space-y-24">
+              {/* Tab 3D Content */}
+              {activeTab === '3d' && (
+                <div className="h-[78dvh] md:h-[75vh]">
+                  <Sofia3DDiagram isModal={true} />
+                </div>
+              )}
+
+              {/* Tab 2D Content */}
+              {activeTab === '2d' && (
+                <div className="space-y-20">
                 {diagrams.map((diagram) => (
                   <div key={diagram.id} className="space-y-8">
                     {/* Encabezado del Diagrama */}
@@ -185,13 +237,20 @@ export default function BackendModal({ isOpen, onClose }: BackendModalProps) {
                             High-Level Architecture Design
                           </p>
                         )}
-                        <div className="relative group rounded-2xl overflow-hidden bg-black/40 border border-white/5 aspect-video md:aspect-auto flex items-center justify-center p-4 min-h-[300px]">
+                        <div
+                          onClick={() => setZoomedImage(diagram.path)}
+                          className="relative group rounded-2xl overflow-hidden bg-black/40 border border-white/5 aspect-video md:aspect-auto flex items-center justify-center p-4 min-h-[240px] sm:min-h-[300px] cursor-zoom-in"
+                        >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={diagram.path} alt={diagram.title} className="max-w-full max-h-full object-contain" />
-                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                <button onClick={() => setZoomedImage(diagram.path)} className="p-4 bg-white text-black rounded-full shadow-2xl hover:scale-110 transition-transform">
-                                    <ZoomIn className="w-6 h-6" />
-                                </button>
-                            </div>
+                            <button
+                              type="button"
+                              aria-label={`Ampliar diagrama ${diagram.title}`}
+                              onClick={(e) => { e.stopPropagation(); setZoomedImage(diagram.path); }}
+                              className="absolute bottom-3 right-3 sm:static sm:opacity-0 sm:group-hover:opacity-100 sm:absolute sm:inset-0 sm:m-auto sm:w-14 sm:h-14 flex items-center justify-center p-2.5 bg-white text-black rounded-full shadow-2xl transition-opacity cursor-pointer"
+                            >
+                                <ZoomIn className="w-5 h-5" />
+                            </button>
                         </div>
                       </div>
 
@@ -203,6 +262,7 @@ export default function BackendModal({ isOpen, onClose }: BackendModalProps) {
                   </div>
                 ))}
               </div>
+            )}
             </div>
           </motion.div>
 
