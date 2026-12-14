@@ -33,6 +33,14 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# antigravity agent & private job-hunter data
+.agents/
+data/
+data/output_cvs/
+*.db
+*.sqlite
+*.sqlite3
+.venv/
 # vercel
 .vercel
 

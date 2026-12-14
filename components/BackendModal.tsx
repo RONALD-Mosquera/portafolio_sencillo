@@ -74,7 +74,7 @@ const TerminalVideo = ({ src }: { src: string }) => {
             muted
             playsInline
             preload="auto"
-            title="Simulación en tiempo real de logs de producción del Bot VAM en Railway"
+            title="Simulación en tiempo real de logs de producción del motor VAM en Railway"
             className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
           />
           

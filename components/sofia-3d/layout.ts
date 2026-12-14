@@ -85,13 +85,13 @@ const LAYOUTS: Record<
 };
 
 const CONNECTION_BASE: ConnectionBase[] = [
-  { id: 'ingress_to_state', fromId: 'fastapi', toId: 'l1_state', color: '#00F0FF', panicColor: '#FF0055', particleCount: 6, label: 'Tick Stream WSS' },
-  { id: 'state_to_meme', fromId: 'l1_state', toId: 'vam_meme', color: '#00FFA3', panicColor: '#FF3300', particleCount: 5, label: 'Micro-Structure Ticks' },
-  { id: 'state_to_elite', fromId: 'l1_state', toId: 'vam_elite', color: '#00FFA3', panicColor: '#FF3300', particleCount: 5, label: 'L2 OrderBook Depth' },
-  { id: 'meme_to_sentinel', fromId: 'vam_meme', toId: 'sentinel', color: '#FF9900', panicColor: '#FF0055', particleCount: 5, label: 'Alpha Signal Payload' },
-  { id: 'elite_to_sentinel', fromId: 'vam_elite', toId: 'sentinel', color: '#C084FC', panicColor: '#FF0055', particleCount: 5, label: 'Macro Arb Signal' },
-  { id: 'sentinel_to_router', fromId: 'sentinel', toId: 'l1_router', color: '#EF4444', panicColor: '#FF0000', particleCount: 7, label: 'Risk-Cleared Execution' },
-  { id: 'router_to_postgres', fromId: 'l1_router', toId: 'postgresql', color: '#38BDF8', panicColor: '#FF4444', particleCount: 4, label: 'Audit & Fill Ledger' },
+  { id: 'ingress_to_state', fromId: 'fastapi', toId: 'l1_state', color: '#00F0FF', panicColor: '#FF0055', particleCount: 6, label: 'Event Stream WSS' },
+  { id: 'state_to_meme', fromId: 'l1_state', toId: 'vam_meme', color: '#00FFA3', panicColor: '#FF3300', particleCount: 5, label: 'High-Freq Event Stream' },
+  { id: 'state_to_elite', fromId: 'l1_state', toId: 'vam_elite', color: '#00FFA3', panicColor: '#FF3300', particleCount: 5, label: 'L2 State Snapshot' },
+  { id: 'meme_to_sentinel', fromId: 'vam_meme', toId: 'sentinel', color: '#FF9900', panicColor: '#FF0055', particleCount: 5, label: 'Event Alert Payload' },
+  { id: 'elite_to_sentinel', fromId: 'vam_elite', toId: 'sentinel', color: '#C084FC', panicColor: '#FF0055', particleCount: 5, label: 'Correlation Payload' },
+  { id: 'sentinel_to_router', fromId: 'sentinel', toId: 'l1_router', color: '#EF4444', panicColor: '#FF0000', particleCount: 7, label: 'Verified Event Dispatch' },
+  { id: 'router_to_postgres', fromId: 'l1_router', toId: 'postgresql', color: '#38BDF8', panicColor: '#FF4444', particleCount: 4, label: 'Audit & Event Log' },
   { id: 'sentinel_to_fastapi', fromId: 'sentinel', toId: 'fastapi', color: '#58D8F5', panicColor: '#FF0055', particleCount: 4, label: 'Heartbeat & Telemetry' },
 ];
 

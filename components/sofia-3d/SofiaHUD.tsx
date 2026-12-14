@@ -21,8 +21,8 @@ import { useSofiaStore, SOFIA_NODES } from '@/lib/useSofiaStore';
 const SHORT_NAMES: Record<string, string> = {
   fastapi: 'API',
   l1_state: 'Estado',
-  vam_meme: 'VAM Meme',
-  vam_elite: 'VAM Elite',
+  vam_meme: 'VAM Event',
+  vam_elite: 'VAM Core',
   sentinel: 'Sentinel',
   l1_router: 'Router',
   postgresql: 'Postgres',
@@ -136,7 +136,7 @@ export function SofiaTopBar({ onResetCamera, isFullscreen, onToggleFullscreen, o
                   : 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
               }`}
             >
-              {isPanicTriggered ? 'Pánico' : systemMode}
+              {isPanicTriggered ? 'Lockdown' : systemMode}
             </span>
           </div>
           <p className="hidden sm:block text-[11px] text-gray-400 font-mono">Arquitectura interna de SOFIA IA</p>
@@ -185,7 +185,7 @@ export function SofiaTopBar({ onResetCamera, isFullscreen, onToggleFullscreen, o
 }
 
 // ---------------------------------------------------------------------------
-// ALERTA DE PÁNICO (superpuesta, compacta en móvil)
+// ALERTA DE CIRCUIT BREAKER (superpuesta, compacta en móvil)
 // ---------------------------------------------------------------------------
 
 export function SofiaPanicAlert() {
@@ -206,11 +206,11 @@ export function SofiaPanicAlert() {
           <div className="flex items-center justify-center gap-2 text-red-400 mb-1.5">
             <AlertTriangle className="w-6 h-6 lg:w-8 lg:h-8 text-red-500 motion-safe:animate-bounce" />
             <span className="text-sm lg:text-2xl font-black font-mono tracking-wider text-red-100 uppercase">
-              Pánico sistémico
+              Circuit Breaker Activado
             </span>
           </div>
           <p className="text-red-200 text-xs lg:text-base leading-relaxed mb-3">
-            Sentinel 2.0 registra un <strong>Panic Score de {panicScore.toFixed(1)} / 10</strong>. El Kill-Switch aplica Mutex Lockdown y congela el flujo de órdenes.
+            Sentinel 2.0 registra un <strong>Risk Circuit Breaker de {panicScore.toFixed(1)} / 10</strong>. El Kill-Switch aplica Mutex Lockdown y detiene el despacho de eventos.
           </p>
           <button
             type="button"
@@ -321,7 +321,7 @@ export function SofiaPanels({ active = true, immersive = false }: { active?: boo
         <div className="space-y-1">
           <div className="flex justify-between items-center text-xs font-mono">
             <label htmlFor="sofia-panic" className="text-gray-300">
-              Panic Score
+              Risk Circuit Breaker
             </label>
             <span
               className={`font-bold px-2 py-0.5 rounded ${
@@ -376,14 +376,14 @@ export function SofiaPanels({ active = true, immersive = false }: { active?: boo
           <button
             type="button"
             onClick={triggerSystemicPanic}
-            title="Pánico: Panic Score ≥ 8"
+            title="Activar Circuit Breaker: Umbral ≥ 8"
             className={`min-h-11 px-1 text-xs font-mono font-bold rounded-xl border transition-all cursor-pointer ${
               isPanicTriggered
                 ? 'bg-red-600 border-red-400 text-white shadow-lg shadow-red-600/50'
                 : 'bg-red-500/10 border-red-500/30 text-red-300 hover:bg-red-500/20'
             }`}
           >
-            Pánico ≥ 8
+            Breaker ≥ 8
           </button>
         </div>
 
@@ -401,7 +401,7 @@ export function SofiaPanels({ active = true, immersive = false }: { active?: boo
                 : 'text-emerald-400'
             }
           />
-          <Stat label="L1 Execution RTT" value={`${telemetry.executionRttMs} ms`} />
+          <Stat label="L1 Dispatch RTT" value={`${telemetry.executionRttMs} ms`} />
         </div>
       </section>
 

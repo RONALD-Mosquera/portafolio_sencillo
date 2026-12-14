@@ -59,7 +59,7 @@ export function SofiaNodes() {
         onPointerOut={() => setHoveredNodeId(null)}
       />
 
-      {/* 3. VAM MEME ENGINE */}
+      {/* 3. VAM EVENT ENGINE */}
       <VamMemeNode
         position={NODE_POSITIONS.vam_meme}
         isActive={activeNodeId === 'vam_meme'}
@@ -71,7 +71,7 @@ export function SofiaNodes() {
         onPointerOut={() => setHoveredNodeId(null)}
       />
 
-      {/* 4. VAM ELITE ENGINE */}
+      {/* 4. VAM CORE ENGINE */}
       <VamEliteNode
         position={NODE_POSITIONS.vam_elite}
         isActive={activeNodeId === 'vam_elite'}
@@ -96,7 +96,7 @@ export function SofiaNodes() {
         onPointerOut={() => setHoveredNodeId(null)}
       />
 
-      {/* 6. L1 ORDER ROUTER */}
+      {/* 6. L1 DISPATCH ROUTER */}
       <L1RouterNode
         position={NODE_POSITIONS.l1_router}
         isActive={activeNodeId === 'l1_router'}
@@ -308,7 +308,7 @@ function L1StateNode({
 }
 
 // -------------------------------------------------------------
-// NODE 3: VAM MEME ENGINE
+// NODE 3: VAM EVENT ENGINE
 // -------------------------------------------------------------
 function VamMemeNode({
   position,
@@ -393,7 +393,7 @@ function VamMemeNode({
 }
 
 // -------------------------------------------------------------
-// NODE 4: VAM ELITE ENGINE
+// NODE 4: VAM CORE ENGINE
 // -------------------------------------------------------------
 function VamEliteNode({
   position,
@@ -565,7 +565,7 @@ function SentinelNode({
             node={node}
             isActive={isActive}
             isPanic={isPanic}
-            extraBadge={isPanic ? `PANIC ${panicScore.toFixed(1)} / 10` : 'ARMED'}
+            extraBadge={isPanic ? `RISK ${panicScore.toFixed(1)} / 10` : 'ARMED'}
             offset={[0, 1.6, 0]}
           />
         )}
@@ -575,7 +575,7 @@ function SentinelNode({
 }
 
 // -------------------------------------------------------------
-// NODE 6: L1 ORDER ROUTER (MUTEX)
+// NODE 6: L1 DISPATCH ROUTER (MUTEX)
 // -------------------------------------------------------------
 function L1RouterNode({
   position,
