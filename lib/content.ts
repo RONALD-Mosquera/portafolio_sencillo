@@ -18,7 +18,7 @@ export const site = {
 } as const;
 
 export const contact = {
-  email: "ronaldmosquera.dev@gmail.com",
+  email: "info@ronaldmosquera.com",
   // El portafolio ya mostraba el teléfono públicamente, se mantiene.
   phoneDisplay: "+34 642 845 400",
   phoneHref: "tel:+34642845400",
